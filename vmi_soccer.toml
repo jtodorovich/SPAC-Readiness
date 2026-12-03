@@ -1,0 +1,94 @@
+# CADENCE: the VMI Women's Soccer profile (same rules as the original CADENCE app).
+
+[app]
+name = "CADENCE"
+full_name = "Cadet Athlete Daily Evaluation and Needs-based Conditioning Engine"
+tagline = "Know who's ready. Every day."
+icon = "⚽"
+
+[team]
+school = "Virginia Military Institute"
+short = "VMI"
+team = "Women's Soccer"
+badge = "VMI WOMEN'S SOCCER"
+sport = "soccer"
+timezone = "America/New_York"
+division = "NCAA Division I, Southern Conference"
+built_by = "UWF Sport Performance Analytics Center"
+athletic_trainer = "athletic trainer"
+counseling = "the VMI Counseling Center"
+
+[colors]
+primary = "#14213D"
+accent = "#A6192E"
+highlight = "#C69214"
+stripe = ["#A6192E", "#FFD21F", "#FFFFFF"]
+badge_bg = "#FFD21F"
+badge_fg = "#14213D"
+
+[roster]
+classes = ["Fourth Class (Rat)", "Third Class", "Second Class", "First Class"]
+
+[calendar]
+# Extra event types for the Calendar tab (Match, Travel, Exams, Day off, and Other are always there)
+extra_kinds = ["FTX"]
+
+[ncaa]
+in_season_hours = 20
+out_of_season_hours = 8
+competition_day_hours = 3
+in_season_days_off = 1
+out_of_season_days_off = 2
+
+[life]
+outside_load_kind = "Cadet duty"
+extra_load_hint = "physical cadet activity (sweat party, ruck, march, drill, PT)"
+ai_context = """a women's college soccer team at a military college. Cadets have military duty, parades, field training exercises (FTX), ROTC, and fitness tests, and first year cadets go through the Rat Line."""
+note_placeholder = "For example: stayed up until 0300 for a chem exam; sweat party this morning; skipped lunch; got back late from FTX"
+staff_note_placeholder = "For example: Kara to see the AT at 1500. Light day for rats after the FTX. Midterms all week. Starters off conditioning."
+session_placeholder = "Team practice, parade, sweat party, conditioning"
+sleep_tips = [
+  "Take a short nap in the midday window if you can (1150 to 1235 on Monday, Wednesday, Friday; 1205 to 1250 on Tuesday, Thursday).",
+  "Be in bed at Taps tonight and skip late study if at all possible.",
+  "If there is an 0600 session tomorrow, tell your strength coach today.",
+]
+travel_tips = []
+
+[special_period]
+name = "Rat Line"
+class_prefix = "Fourth"
+end_label = "Breakout date"
+end_setting = "breakout_date"
+advice = "Rat Line plan: expect about two thirds of the upper class field volume, and eat your extra daily snack."
+
+[[keywords]]
+pattern = '\b(sweat party|ruck|rucked|road march|marched|parade|ftx|drill|guard duty|run with the company|pt this morning)\b'
+type = "extra_physical_load"
+severity = 2
+summary = "Extra cadet physical activity"
+
+[demo]
+names = ["Avery Collins", "Brooke Hensley", "Carmen Ruiz", "Dana Whitaker", "Elena Park", "Faith Morrow", "Grace Lindqvist",
+         "Hannah Osei", "Isla Brennan", "Jordan Pike", "Kara Vance", "Lena Duarte", "Maya Thornton", "Nora Eklund", "Olivia Shah",
+         "Paige Donovan", "Quinn Hartley", "Riley Mercer", "Sofia Castellan", "Tessa Byrne", "Uma Reddy", "Violet Haines",
+         "Willa Grant", "Zoe Kincaid"]
+positions = ["Goalkeeper", "Goalkeeper", "Defender", "Defender", "Defender", "Defender", "Defender", "Defender", "Midfielder",
+             "Midfielder", "Midfielder", "Midfielder", "Midfielder", "Midfielder", "Midfielder", "Forward", "Forward", "Forward",
+             "Forward", "Forward", "Defender", "Midfielder", "Forward", "Defender"]
+opponents = ["vs Mercer", "at Wofford", "vs UNCG", "at Furman", "vs ETSU", "vs Samford"]
+events = [
+  { offset = 3, kind = "FTX", label = "Fall FTX (Third and Fourth Class)" },
+  { offset = 1, kind = "Exams", label = "Midterm week begins" },
+]
+
+[demo.notes]
+"Carmen Ruiz" = "Stayed up until 0300 studying for a chem exam, maybe 3 hours of sleep."
+"Hannah Osei" = "Sweat party this morning for about 45 minutes, legs are pretty dead."
+"Kara Vance" = "Left shin has been sore for a week and it hurts when we march."
+"Paige Donovan" = "Skipped lunch because of a lab, feeling a little lightheaded."
+"Riley Mercer" = "Feel great, ready to go."
+
+[demo.overrides]
+"Carmen Ruiz" = { sleep_hours = 3.0, sleep_quality = 1, fatigue = 2 }
+"Kara Vance" = { pain = true, pain_location = "Shin", pain_level = 5 }
+"Dana Whitaker" = { ill = true, note = "Fever last night and still achy." }

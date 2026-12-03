@@ -1,0 +1,122 @@
+# ARGOS: the UWF Women's Volleyball profile.
+# Everything in this file is safe to edit. Text in quotes is shown to players and staff.
+# After editing on GitHub, the app reloads within a minute or two.
+
+[app]
+name = "ARGOS"
+full_name = "Athlete Readiness Guidance and Optimization System"
+tagline = "Know who's ready. Every day."
+icon = "🏐"
+
+[team]
+school = "University of West Florida"
+short = "UWF"
+team = "Women's Volleyball"
+badge = "UWF WOMEN'S VOLLEYBALL"
+sport = "volleyball"
+timezone = "America/Chicago"
+division = "NCAA Division I, ASUN Conference"
+built_by = "UWF Sport Performance Analytics Center"
+athletic_trainer = "athletic trainer"
+counseling = "UWF Counseling and Psychological Services"
+
+[colors]
+# UWF brand palette (uwf.edu/brand/color): Argo Navy, Cannon Green, Nautilus Blue, Argo Green, Luna Blue.
+# Cannon Green is the accent because it stays readable as small text on a light background.
+primary = "#00205B"
+accent = "#007A33"
+highlight = "#009CDE"
+stripe = ["#00A346", "#8DC8E8", "#009CDE"]
+badge_bg = "#00A346"
+badge_fg = "#FFFFFF"
+
+[roster]
+classes = ["Freshman", "Redshirt Freshman", "Sophomore", "Junior", "Senior", "Graduate"]
+
+[calendar]
+# Extra event types for the Calendar tab (Match, Travel, Exams, Day off, and Other are always there)
+extra_kinds = ["Weather"]
+
+[ncaa]
+# Weekly limits on countable athletically related activities (check with UWF Compliance; their records are official)
+in_season_hours = 20
+out_of_season_hours = 8
+competition_day_hours = 3
+in_season_days_off = 1
+out_of_season_days_off = 2
+
+[life]
+outside_load_kind = "Outside activity"
+extra_load_hint = "physical activity outside team sessions (sand volleyball, pickup games, an extra workout on her own, or a physically demanding job shift such as six hours on her feet)"
+ai_context = """a women's NCAA Division I volleyball team at the University of West Florida in Pensacola, Florida, in its first seasons in the ASUN Conference. Players are full time students: many have early classes, labs, clinical or internship hours, or part time jobs. Conference travel is long (bus rides or flights across the Southeast), Pensacola is on Central time while many conference opponents are on Eastern time, and late summer and fall bring heat, humidity, and the occasional hurricane disruption."""
+note_placeholder = "For example: up until 3 a.m. on a nursing care plan; worked a closing shift; front of my knee aches when I land; bus got back at 2 a.m."
+staff_note_placeholder = "For example: Maya to see the AT at 2:30. Short practice after the bus trip. Midterms all week. Middles capped at 60 jumps."
+session_placeholder = "Team practice, lift, sand volleyball, extra reps"
+sleep_tips = [
+  "Aim for at least 8 hours in bed tonight. If you have an early class tomorrow, count back from your alarm and set a bedtime.",
+  "A 20 to 30 minute nap between classes can help today. Avoid napping late in the afternoon.",
+  "Put your phone away 30 minutes before bed and keep the room cool and dark.",
+]
+travel_tips = [
+  "Travel day: bring water and your own snacks, sleep on the bus or plane if you can, and walk around at stops to loosen up.",
+  "Matches on Eastern time start an hour earlier by your body clock. Eat your pre match meal on the team schedule, not by feel.",
+]
+
+# Extra words that ARGOS recognizes in notes when the AI is not connected.
+# type must be one of the factor types in ai.py. Patterns are regular expressions.
+[[keywords]]
+pattern = '\b(sand volleyball|beach volleyball|played sand|pickup|intramural|extra workout|ran \d+ miles)\b'
+type = "extra_physical_load"
+severity = 2
+summary = "Extra physical activity outside team sessions"
+
+[[keywords]]
+pattern = '\b(closing shift|double shift|worked (a|an|my)? ?\d* ?(hour)? ?shift|on my feet all)\b'
+type = "extra_physical_load"
+severity = 1
+summary = "Long work shift"
+
+[[keywords]]
+pattern = '\b(clinicals?|care plan|lab report|practicum)\b'
+type = "academic_stress"
+severity = 2
+summary = "Heavy academic or clinical load"
+
+[[keywords]]
+pattern = '\b(time change|eastern time|jet ?lag|red ?eye)\b'
+type = "travel"
+severity = 1
+summary = "Travel across time zones"
+
+[[keywords]]
+pattern = '\b(hurricane|evacuat|power (is )?out|no power)\b'
+type = "emotional_stress"
+severity = 2
+summary = "Storm or hurricane disruption"
+
+[demo]
+names = ["Addison Cole", "Bailey Fontaine", "Camila Reyes", "Delaney Brooks", "Emery Walsh", "Frankie Okafor", "Gianna Russo",
+         "Harper Lindgren", "Ivy Calloway", "Jada Pierce", "Kendall Marsh", "Lucia Ferreira", "Maya Sorensen", "Nia Holloway",
+         "Olive Kaplan", "Peyton Ashby"]
+positions = ["Setter", "Setter", "Outside Hitter", "Outside Hitter", "Outside Hitter", "Outside Hitter", "Opposite", "Opposite",
+             "Middle Blocker", "Middle Blocker", "Middle Blocker", "Middle Blocker", "Libero", "Libero", "Defensive Specialist",
+             "Defensive Specialist"]
+opponents = ["vs FGCU", "at Jacksonville", "vs North Florida", "at Lipscomb", "vs Queens", "at Stetson", "vs Austin Peay",
+             "at Central Arkansas", "vs North Alabama", "at Eastern Kentucky"]
+events = [
+  { offset = 2, kind = "Exams", label = "Midterm week begins" },
+  { offset = 3, kind = "Travel", label = "Bus to Jacksonville (depart 1 p.m.)" },
+]
+
+[demo.notes]
+"Camila Reyes" = "Up until 3 a.m. finishing a nursing care plan, maybe 4 hours of sleep."
+"Frankie Okafor" = "Worked a 6 hour closing shift at the restaurant last night, feet are killing me."
+"Kendall Marsh" = "Front of my right knee aches when I land, worse on the first few jumps."
+"Gianna Russo" = "Played about two hours of sand volleyball at the beach yesterday."
+"Nia Holloway" = "Feel great, ready to go."
+"Harper Lindgren" = "Skipped lunch because of back to back labs, a little lightheaded."
+
+[demo.overrides]
+"Camila Reyes" = { sleep_hours = 4.0, sleep_quality = 1, fatigue = 2 }
+"Kendall Marsh" = { pain = true, pain_location = "Knee (front)", pain_level = 4 }
+"Delaney Brooks" = { ill = true, note = "Fever last night and still achy." }
